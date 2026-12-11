@@ -4275,6 +4275,64 @@ final class SearchPageTest extends TestCase
         );
     }
 
+    // UC-17 / UC-18: buyers can move from a seller search back to all item
+    // listings without leaving the search page.
+    public function testSellerSearchOffersBrowseAllListingsLink(): void
+    {
+        [$status, $body] = $this->get('/pages/search.php', [
+            'search_type' => 'seller_profiles',
+            'q' => 'TechNest',
+        ]);
+
+        $this->assertSame(200, $status);
+        $this->assertStringContainsString('Seller Search Results', $body);
+        $this->assertStringContainsString(
+            'href="/pages/search.php?search_type=items&amp;browse=all"',
+            $body
+        );
+    }
+
+    public function testBrowseAllListingsLinkShowsItemResults(): void
+    {
+        [$status, $body] = $this->get('/pages/search.php', [
+            'search_type' => 'items',
+            'browse' => 'all',
+        ]);
+
+        $this->assertSame(200, $status);
+        $this->assertStringContainsString('All Listings', $body);
+        $this->assertStringNotContainsString('No listings found', $body);
+        $this->assertNotSame([], $this->displayedListingIds($body));
+    }
+
+    public function testEmptyAndNoResultStatesOfferBrowseAllListingsLink(): void
+    {
+        $link = 'href="/pages/search.php?search_type=items&amp;browse=all"';
+
+        [, $emptyBody] = $this->get('/pages/search.php');
+        $this->assertStringContainsString('Start searching', $emptyBody);
+        $this->assertStringContainsString($link, $emptyBody);
+
+        [, $noResultsBody] = $this->get('/pages/search.php', [
+            'q' => 'zzqx-no-such-item-zzqx',
+        ]);
+        $this->assertStringContainsString('No listings found', $noResultsBody);
+        $this->assertStringContainsString($link, $noResultsBody);
+    }
+
+    public function testHeaderSearchBoxKeepsEscapedSearchTerm(): void
+    {
+        [, $body] = $this->get('/pages/search.php', [
+            'search_type' => 'seller_profiles',
+            'q' => 'Tech"Nest<b>',
+        ]);
+
+        $this->assertStringContainsString(
+            'value="Tech&quot;Nest&lt;b&gt;"',
+            $body
+        );
+        $this->assertStringNotContainsString('Tech"Nest<b>', $body);
+    }
 
     /**
      * Extract listing IDs in displayed order, regardless of HTML attribute order.
