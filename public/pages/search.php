@@ -948,7 +948,12 @@ include __DIR__ . '/../components/header.php';
                             Listing filters do not apply when searching
                             seller profiles.
                         </p>
-
+        <a
+            class="search-browse-all"
+            href="/pages/search.php?search_type=items&amp;browse=all"
+        >
+            Browse all listings
+        </a>
                     <?php else: ?>
                         <div class="search-filters__header">
 
@@ -1589,6 +1594,12 @@ include __DIR__ . '/../components/header.php';
                                     the OmniBuy marketplace.
                                 <?php endif; ?>
                             </p>
+                            <a
+                    class="search-browse-all"
+                    href="/pages/search.php?search_type=items&amp;browse=all"
+                >
+                    Browse all listings
+                </a>
                         </div>
 
 
@@ -1618,7 +1629,12 @@ include __DIR__ . '/../components/header.php';
                                     Try another keyword or adjust your search criteria.
                                 <?php endif; ?>
                             </p>
-
+        <a
+            class="search-browse-all"
+            href="/pages/search.php?search_type=items&amp;browse=all"
+        >
+            Browse all listings
+        </a>
                         </div>
 
 
