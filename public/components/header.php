@@ -110,6 +110,7 @@ function navActive(string $key, string $activeNav): string
         type="search"
         name="q"
         placeholder="Search items or sellers"
+        value="<?= htmlspecialchars($searchQuery ?? '', ENT_QUOTES, 'UTF-8') ?>"
         autocomplete="off"
       >
       <button class="site-search__button" type="submit" aria-label="Search">Search</button>
